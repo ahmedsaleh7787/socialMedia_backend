@@ -1,0 +1,20 @@
+
+
+
+services:
+    wep-app-dev:
+        build:
+            context: .
+            target: dev
+        container_name: con-one-dev
+        ports: 
+         - 4000:3000
+        volumes: 
+         - ./src:/app/src:ro
+        env_file: 
+         - ./.env.dev
+
+
+
+
+

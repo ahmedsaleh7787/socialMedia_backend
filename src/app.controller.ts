@@ -92,11 +92,6 @@ export const bootstrap = async (): Promise<void> => {
         SuccessResponse({ res, data: { url } })
     })
 
-    app.get("/check-health", (req: Request, res: Response) => {
-        return SuccessResponse({ res, message: 'health ok', status: 200, })
-
-    })
-
     app.post("/send-notification", async (req: Request, res: Response) => {
 
         await notificationService.sendNotificationToToken({
@@ -111,7 +106,15 @@ export const bootstrap = async (): Promise<void> => {
         SuccessResponse({ res, message: "notification done" })
     })
 
+    app.get("/check-health", (req: Request, res: Response) => {
+        return SuccessResponse({ res, message: 'health ok', status: 200, })
 
+    })
+
+    app.get("/", (req: Request, res: Response) => {
+        return SuccessResponse({ res, message: 'health ok', status: 200, })
+
+    })
 
     app.use(globalErrorHandler)
     const httpServer: HttpServerType = app.listen(PORT, () => {
